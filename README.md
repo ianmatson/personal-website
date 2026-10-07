@@ -86,7 +86,7 @@ A modern, interactive personal website and portfolio built with cutting-edge web
 1. **Clone the repository**
 
    ```bash
-   git clone https://github.com/imatson9119/personal-website.git
+   git clone https://github.com/ianmatson/personal-website.git
    cd personal-website
    ```
 
@@ -197,7 +197,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 **Ian Matson**
 
 - Website: [ian-matson.com](https://ian-matson.com)
-- GitHub: [@imatson9119](https://github.com/imatson9119)
+- GitHub: [@ianmatson](https://github.com/ianmatson)
 - LinkedIn: [ian-matson](https://www.linkedin.com/in/ianmatson/)
 
 ---

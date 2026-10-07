@@ -22,9 +22,27 @@ export class ProjectComponent extends LitElement {
 
   projects: Project[] = [
     {
+      title: 'Hush',
+      description:
+        'An open-source GitHub notification inbox that reads the PR or issue behind each notification and surfaces only what needs you. Built on SvelteKit and Cloudflare Workers, with a Durable Object per user for polling, triage, and Web Push alerts.',
+      date: 'Sep 2026',
+      link: 'https://hush-gh.com',
+      github: 'https://github.com/ianmatson/hush',
+      image: 'assets/projects/img5.webp',
+    },
+    {
+      title: 'WoT Glossary',
+      description:
+        'A spoiler-safe Wheel of Time reading glossary. Set the last chapter you finished, and every entry, search result, and relationship graph shows only what the books have revealed so far.',
+      date: 'Aug 2026',
+      link: 'https://ianmatson.github.io/wot-glossary/',
+      github: 'https://github.com/ianmatson/wot-glossary',
+      image: 'assets/projects/img6.webp',
+    },
+    {
       title: 'Cosmonaut',
       description:
-        'An AI-powered interactive fiction platform where branching narratives are generated via a multi-agent LLM architecture with real-time streaming text generation. Utilizes lineage-aware RAG using Pinecone vector search to maintain narrative consistency across branching story paths.',
+        'An AI-powered interactive fiction platform. A multi-agent LLM pipeline streams branching stories in real time, and lineage-aware RAG over Pinecone keeps each story path consistent.',
       date: 'Jan 2026',
       link: 'https://cosmonaut-ai.com/',
       image: 'assets/projects/img4.webp',
@@ -32,7 +50,7 @@ export class ProjectComponent extends LitElement {
     {
       title: 'The Brain',
       description:
-        'A full-stack, AI powered apartment search assistant with user authentication, real-time data updates, and AI-powered search capabilities.',
+        'A full-stack, AI-powered apartment search assistant with natural-language search, real-time listing updates, and user accounts.',
       date: 'Oct 2025',
       link: 'https://theapartmentbrain.com/',
       image: 'assets/projects/img3.webp',
@@ -40,28 +58,28 @@ export class ProjectComponent extends LitElement {
     {
       title: 'Olive & Salt',
       description:
-        'Landing website for a personal chef / meal prep business, simple frontend with minor backend integrations supporting contact flows.',
+        'A landing site for a personal chef and meal prep business, with a lightweight backend for contact and inquiry flows.',
       date: 'Oct 2025',
       link: 'https://www.olive-and-salt.com',
-      github: 'https://github.com/imatson9119/OliveAndSalt',
+      github: 'https://github.com/ianmatson/OliveAndSalt',
       image: 'assets/projects/img2.webp',
     },
     {
       title: 'Pericopy',
       description:
-        'A web application for diff-driven Bible memorization supporting 9+ translations. Designed with the memorization of larger passages in mind, Pericopy features automatic passage detection, heatmap mistake visualization, and speech-to-text functionality.',
-      date: 'Sept 2024',
+        'A diff-driven Bible memorization app supporting 9+ translations. Built for memorizing longer passages, it features automatic passage detection, mistake heatmaps, and speech-to-text.',
+      date: 'Sep 2024',
       link: 'https://www.pericopy.net',
-      github: 'https://github.com/imatson9119/Pericopy',
+      github: 'https://github.com/ianmatson/Pericopy',
       image: 'assets/projects/img0.webp',
     },
     {
       title: 'Dinner Club',
       description:
-        'An interactive puzzle-based website to prevent my friends from RSVPing to a fancy dinner I hosted. The site features a series of custom-built puzzles that users must solve to RSVP.',
-      date: 'Sept 2024',
+        'A puzzle-gated invitation site for a fancy dinner I hosted. Guests had to solve a series of custom-built puzzles before they could RSVP.',
+      date: 'Sep 2024',
       link: 'https://dinner-club.org/',
-      github: 'https://github.com/imatson9119/dinner-club',
+      github: 'https://github.com/ianmatson/dinner-club',
       image: 'assets/projects/img1.webp',
     },
   ];

@@ -5,7 +5,7 @@
   "author": "main-a",
   "version": "0.0.0",
   "type": "module",
-  "homepage": "https://imatson9119.github.io/personal-website/",
+  "homepage": "https://ian-matson.com/",
   "scripts": {
     "lint": "eslint --ext .ts,.html . --ignore-path .gitignore && prettier \"**/*.ts\" --check --ignore-path .gitignore",
     "format": "eslint --ext .ts,.html . --fix --ignore-path .gitignore && prettier \"**/*.ts\" --write --ignore-path .gitignore",

@@ -6,7 +6,7 @@
 export function getAssetPath(path: string): string {
   // Check if we're on GitHub Pages subdirectory
   const isGitHubPages =
-    window.location.hostname === 'imatson9119.github.io' &&
+    window.location.hostname === 'ianmatson.github.io' &&
     window.location.pathname.startsWith('/personal-website');
 
   if (isGitHubPages) {

@@ -22,4 +22,4 @@ It logs in using a saved session, skips the tutorial, solves the puzzle using ba
 
 In all seriousness, it's likely neither practical nor in LinkedIn’s best interest to use these games as a recruiting metric. Doing so would require anti-cheating mechanisms, personalized puzzles, and some difficult questions about fairness and relevance. So while I had fun making this bot, I doubt it will get me anywhere other than your LinkedIn feed.
 
-Check out the repo here: [https://github.com/imatson9119/linkedin-queens-bot](https://github.com/imatson9119/linkedin-queens-bot), or maybe use it yourself!
+Check out the repo here: [https://github.com/ianmatson/linkedin-queens-bot](https://github.com/ianmatson/linkedin-queens-bot), or maybe use it yourself!

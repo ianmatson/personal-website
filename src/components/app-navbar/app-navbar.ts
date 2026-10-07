@@ -19,7 +19,7 @@ export class NavbarComponent extends LitElement {
       <div class="navbar">
         <div class="links">
           <a
-            href="https://github.com/imatson9119"
+            href="https://github.com/ianmatson"
             @click=${() => posthog.capture('github profile clicked')}
           >
             <button @mousemove=${this.buttonHoverAnimation}>github</button>
