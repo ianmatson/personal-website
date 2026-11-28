@@ -22,6 +22,15 @@ export class ProjectComponent extends LitElement {
 
   projects: Project[] = [
     {
+      title: 'Tally Up',
+      description:
+        'A mobile-first app for friends chasing shared workout goals, like 10,000 pushups and 50 miles in a month. It tracks whether the group is on pace, ranks members by their share of the goal, and awards daily crowns. Built with Svelte 5 on Cloudflare Workers and D1.',
+      date: 'Nov 2026',
+      link: 'https://tally.ianm.app',
+      github: 'https://github.com/ianmatson/tally-up',
+      image: 'assets/projects/img7.webp',
+    },
+    {
       title: 'Hush',
       description:
         'An open-source GitHub notification inbox that reads the PR or issue behind each notification and surfaces only what needs you. Built on SvelteKit and Cloudflare Workers, with a Durable Object per user for polling, triage, and Web Push alerts.',
