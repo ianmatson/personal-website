@@ -54,6 +54,20 @@ export const ComponentStyles = css`
     color: var(--accent);
   }
 
+  .hat-anchor {
+    position: relative;
+  }
+
+  .santa-hat {
+    position: absolute;
+    top: -0.75em;
+    left: -0.2em;
+    width: 1.3em;
+    transform: rotate(-20deg);
+    pointer-events: none;
+    z-index: 11;
+  }
+
   .inner-container {
     display: flex;
     flex-direction: column;

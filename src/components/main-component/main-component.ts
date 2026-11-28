@@ -1,7 +1,19 @@
-import { LitElement, html } from 'lit';
+import { LitElement, html, nothing } from 'lit';
 import { property, customElement, query } from 'lit/decorators.js';
 import { ComponentStyles } from './main-component.styles.js';
 import { MainStyles, isMobileDevice } from '../../styles.js';
+import { isChristmas } from '../../seasonal.js';
+
+const santaHat = html`
+  <svg class="santa-hat" viewBox="0 0 64 48" aria-hidden="true">
+    <path
+      d="M10 38 Q20 8 46 8 Q57 9 55 24 Q47 15 40 19 L54 38 Z"
+      fill="#d6403a"
+    />
+    <rect x="5" y="33" width="54" height="11" rx="5.5" fill="#f7f7f2" />
+    <circle cx="55" cy="25" r="6" fill="#f7f7f2" />
+  </svg>
+`;
 
 @customElement('main-component')
 export class MainComponent extends LitElement {
@@ -55,7 +67,9 @@ export class MainComponent extends LitElement {
       path: () => this.path2,
     },
     {
-      baseText: 'THANKS FOR VISITING • ',
+      baseText: isChristmas
+        ? 'THANKS FOR VISITING • MERRY CHRISTMAS • '
+        : 'THANKS FOR VISITING • ',
       repetitions: 0,
       unitLength: 0,
       direction: 'negative', // Waves 1 and 3 move in negative direction
@@ -172,10 +186,7 @@ export class MainComponent extends LitElement {
     const unitLength = measureWaveTextUnitLength(textPath, config.baseText);
 
     config.unitLength = unitLength;
-    config.repetitions = getWaveTextRepetitions(
-      pathLength,
-      config.unitLength,
-    );
+    config.repetitions = getWaveTextRepetitions(pathLength, config.unitLength);
     textPath.textContent = config.baseText.repeat(config.repetitions);
   }
 
@@ -214,10 +225,7 @@ export class MainComponent extends LitElement {
     const pathLength = path.getTotalLength();
 
     config.unitLength = measureWaveTextUnitLength(textPath, config.baseText);
-    config.repetitions = getWaveTextRepetitions(
-      pathLength,
-      config.unitLength,
-    );
+    config.repetitions = getWaveTextRepetitions(pathLength, config.unitLength);
 
     // Now set the repeated text
     textPath.textContent = config.baseText.repeat(config.repetitions);
@@ -268,8 +276,13 @@ export class MainComponent extends LitElement {
       <div class="main-container">
         <app-cursor-trail></app-cursor-trail>
         <app-click-text></app-click-text>
+        ${isChristmas ? html`<app-snowfall></app-snowfall>` : nothing}
         <h1 class="logo">
-          <span class="initials">IM</span><span class="accent">.</span>
+          <span class="hat-anchor"
+            >${isChristmas ? santaHat : nothing}<span class="initials"
+              >IM</span
+            ></span
+          ><span class="accent">.</span>
         </h1>
         <app-navbar
           @navigate=${(event: CustomEvent) => this.scrollToId(event.detail)}

@@ -174,7 +174,7 @@ export const ComponentStyles = css`
   a {
     color: var(--accent);
     text-decoration: none;
-    background: rgba(187, 190, 100, 0.2);
+    background: color-mix(in srgb, var(--accent) 20%, transparent);
     padding: 0.5rem 1rem;
     border-radius: 8px;
     font-size: 0.9rem;
@@ -233,7 +233,7 @@ export const ComponentStyles = css`
   .dot.active {
     background: var(--accent);
     transform: scale(1.4);
-    box-shadow: 0 0 12px rgba(187, 190, 100, 0.5);
+    box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 50%, transparent);
   }
 
   .progress-segment {

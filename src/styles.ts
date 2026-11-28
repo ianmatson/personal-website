@@ -2,9 +2,10 @@ import { css } from 'lit';
 
 export const MainStyles = css`
   :host {
-    --accent: #bbbe64;
-    --accent-dark: #a0a35e;
-    --accent-light: #d2d5a9;
+    /* --theme-* overrides come from seasonal themes (see src/seasonal.ts) */
+    --accent: var(--theme-accent, #bbbe64);
+    --accent-dark: var(--theme-accent-dark, #a0a35e);
+    --accent-light: var(--theme-accent-light, #d2d5a9);
 
     --primary: #443850;
     --primary-dark: #2d2537;

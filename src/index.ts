@@ -1,3 +1,4 @@
+import './seasonal.js';
 export * from './components/main-component/main-component.js';
 export * from './components/app-navbar/app-navbar.js';
 export * from './components/app-cursor-trail/app-cursor-trail.js';
@@ -8,3 +9,4 @@ export * from './components/app-footer/app-footer.js';
 export * from './components/app-project/app-project.js';
 export * from './components/app-click-text/app-click-text.js';
 export * from './components/app-card/app-card.js';
+export * from './components/app-snowfall/app-snowfall.js';

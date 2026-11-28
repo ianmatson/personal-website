@@ -3,6 +3,7 @@ import { customElement, query } from 'lit/decorators.js';
 import { ComponentStyles } from './app-splash-screen.styles.js';
 import { MainStyles, isMobileDevice } from '../../styles.js';
 import { getAssetPath } from '../../utils.js';
+import { isChristmas } from '../../seasonal.js';
 
 @customElement('app-splash-screen')
 export class SplashScreenComponent extends LitElement {
@@ -60,7 +61,7 @@ export class SplashScreenComponent extends LitElement {
       <div class="splash-screen">
         <div class="text">
           <div class="title">
-            <h1>👋 Howdy</h1>
+            <h1>${isChristmas ? '🎄 Merry Christmas' : '👋 Howdy'}</h1>
           </div>
           <br />
           <p>I'm <span class="accent">Ian Matson</span>.</p>
