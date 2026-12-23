@@ -13,7 +13,7 @@ module.exports = {
     // title slugifies to "" and collides with /blog/index.html (index.njk).
     permalink: data => {
       if (data.draft) return false;
-      return `/blog/${toSlug(data.title)}/`;
+      return `/blog/${toSlug(data.slug || data.title)}/`;
     },
     eleventyExcludeFromCollections: data => Boolean(data.draft),
   },
