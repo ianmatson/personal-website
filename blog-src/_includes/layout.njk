@@ -212,8 +212,9 @@
     /* Layout */
     .blog-container {
       width: min(calc(100% - 2rem), 1040px);
-      margin: 6rem auto 4rem;
+      margin: clamp(1.5rem, 4vw, 3.5rem) auto 4rem;
       padding: clamp(1.25rem, 4vw, 4rem);
+      padding-top: clamp(1rem, 2vw, 2rem);
       background: var(--paper);
       color: var(--text);
       border: 1px solid rgba(68, 56, 80, 0.11);
@@ -221,72 +222,40 @@
     }
 
     .blog-header {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 2rem;
-      align-items: start;
-      margin-bottom: clamp(2.5rem, 6vw, 4.5rem);
-      padding-bottom: 1.5rem;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.25rem 1rem;
+      margin-bottom: clamp(1.75rem, 4vw, 3rem);
+      padding-bottom: 0.75rem;
       border-bottom: 1px solid var(--hairline);
+      line-height: 1.3;
     }
 
-    .blog-title {
-      display: inline-block;
-      position: relative;
-      font-family: var(--font-stack);
-      font-size: clamp(2.15rem, 1.35rem + 3vw, 4.1rem);
+    .blog-home {
+      font-size: 1.125rem;
       font-weight: 500;
-      margin: 0;
-      line-height: 0.98;
-      letter-spacing: 0;
-    }
-
-    .blog-title::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      bottom: -0.45rem;
-      width: 3.5rem;
-      height: 2px;
-      background: var(--accent-dark);
-    }
-
-    .blog-subtitle {
-      max-width: 46ch;
-      font-size: clamp(1.05rem, 0.95rem + 0.35vw, 1.25rem);
-      color: var(--muted);
-      margin: 1.15rem 0 0;
     }
 
     .blog-nav {
       display: flex;
       flex-wrap: wrap;
-      justify-content: flex-end;
-      gap: 1rem;
-      margin: 0.25rem 0 0;
+      gap: clamp(0.875rem, 2vw, 1.5rem);
       font-family: var(--ui-font-stack);
+      font-size: 0.875rem;
     }
 
-    .blog-nav a {
+    .blog-header a {
       display: inline-flex;
       align-items: center;
-      min-height: 1.75rem;
-      color: var(--primary);
+      min-height: 2.75rem;
       text-decoration: none;
-      font-weight: 500;
-      font-size: 0.8rem;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      transition:
-        border-color 0.2s ease,
-        color 0.2s ease;
-      border-bottom: 1px solid transparent;
     }
 
-    .blog-nav a:hover {
-      color: var(--accent-dark);
-      border-color: currentColor;
-      text-decoration: none;
+    .blog-header a:hover {
+      color: var(--ink);
+      text-decoration: underline;
     }
 
     .blog-content {
@@ -315,7 +284,7 @@
       font-weight: 500;
     }
     .blog-content h1 { font-size: clamp(2.15rem, 1.25rem + 3vw, 3.4rem); }
-    .blog-content h2 { font-size: clamp(1.55rem, 1.1rem + 1.4vw, 2rem); }
+    .blog-content > h1, .blog-content h2 { font-size: clamp(1.55rem, 1.1rem + 1.4vw, 2rem); }
     .blog-content h3 { font-size: clamp(1.25rem, 1rem + 0.75vw, 1.45rem); }
     .blog-content h4 { font-size: 1.125rem; }
     .blog-content h5 { font-size: 1rem; }
@@ -338,8 +307,8 @@
       text-transform: uppercase;
       margin-bottom: 1rem;
     }
-    .post-title {
-      margin: 1rem 0;
+    .blog-content .post-title {
+      margin: 0 0 1rem;
       max-width: 100%;
     }
     .post-description {
@@ -350,15 +319,18 @@
     .post-body { margin: 2rem 0; }
 
     /* Lists of posts */
-    .post-list { list-style: none; padding: 0; margin: 0; }
-    .post-item { 
-      margin: 0 0 2.25rem 0;
-      padding-top: 2.25rem;
+    .blog-content .post-list { list-style: none; padding: 0; margin: 0; }
+    .post-list > .post-item {
+      margin: 0;
       display: flex;
       gap: clamp(1.25rem, 3vw, 2.5rem);
       align-items: flex-start;
     }
-    .post-item + .post-item { border-top: 1px solid var(--hairline); }
+    .post-item + .post-item {
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--hairline);
+    }
     
     @keyframes shimmer {
       from { background-position: -360px 0; }
@@ -538,40 +510,15 @@
     .blog-content .footnote-item a { overflow-wrap: anywhere; }
     .blog-content .footnote-backref { overflow-wrap: normal; word-break: normal; margin-left: 0.2rem; }
 
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
 
-     /* Back to portfolio button */
-     .back-to-portfolio {
-       margin-bottom: 2rem;
-     }
-     
-     .back-to-portfolio a {
-       display: inline-flex;
-       align-items: center;
-       gap: 0.5rem;
-       color: var(--muted);
-       text-decoration: none;
-       font-family: var(--ui-font-stack);
-       font-size: 0.8rem;
-       font-weight: 500;
-       letter-spacing: 0.035em;
-       text-transform: uppercase;
-       padding: 0;
-       transition: all 0.2s ease;
-       border-bottom: 1px solid transparent;
-     }
-     
-     .back-to-portfolio a:hover {
-       color: var(--accent-dark);
-       border-color: currentColor;
-       text-decoration: none;
-     }
-     
-     .back-to-portfolio a::before {
-       content: '←';
-       font-weight: bold;
-     }
-
-     
      @media (max-width: 640px) {
        html,
        body {
@@ -581,8 +528,8 @@
        .blog-container {
          width: calc(100vw - 1rem);
          max-width: calc(100vw - 1rem);
-         margin: 3rem auto 2rem;
-         padding: 1.25rem 1rem 2rem;
+         margin: 1rem auto 2rem;
+         padding: 0.75rem 1rem 2rem;
        }
 
        .blog-content,
@@ -592,23 +539,12 @@
          min-width: 0;
        }
 
-       .blog-subtitle,
        .blog-content p,
        .post-description,
        .post-item h2 {
          overflow-wrap: break-word;
        }
 
-       .blog-header {
-         grid-template-columns: 1fr;
-         align-items: start;
-         gap: 1.25rem;
-       }
-       .blog-nav {
-         justify-content: flex-start;
-       }
-       .back-to-portfolio { margin-bottom: 1.25rem; }
-       
        /* Stack image on top for mobile */
        .post-item {
          flex-direction: column;
@@ -654,23 +590,15 @@
 
 <body>
   <div class="blog-container">
-    <div class="back-to-portfolio">
-      <a href="/">Back to Portfolio</a>
-    </div>
-    
-    <div class="blog-header">
-      <h1 class="blog-title">
-        <a href="/blog" style="color: inherit; text-decoration: none;">Ian Matson</a>
-      </h1>
-      <p class="blog-subtitle">Thoughts on software engineering, AI, and creative problem solving</p>
-      
-      <nav class="blog-nav">
-        <a href="/blog">All Posts</a>
-        <a href="/blog/tags">Tags</a>
+    <header class="blog-header">
+      <a class="blog-home" href="/" aria-label="Ian Matson, back to portfolio" title="Back to portfolio">Ian Matson</a>
+      <nav class="blog-nav" aria-label="Blog">
+        <a href="/blog/">All posts</a>
+        <a href="/blog/tags/">Tags</a>
         <a href="/blog/feed.xml">RSS</a>
       </nav>
-    </div>
-    
+    </header>
+
     <main class="blog-content">
       {{ content | safe }}
     </main>

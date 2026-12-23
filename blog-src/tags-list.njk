@@ -9,7 +9,7 @@ title: "Posts tagged '{{ tag }}'"
 description: "All blog posts tagged with {{ tag }}"
 ---
 
-<h2>Posts tagged "{{ tag }}"</h2>
+<h1>Posts tagged "{{ tag }}"</h1>
 
 {% set taggedPosts = collections[tag] | filterDrafts | reverse %}
 {% if taggedPosts.length > 0 %}

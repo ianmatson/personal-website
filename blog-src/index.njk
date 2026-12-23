@@ -10,6 +10,8 @@ pagination:
 permalink: "{% if pagination.pageNumber == 0 %}/blog/{% else %}/blog/page/{{ pagination.pageNumber + 1 }}/{% endif %}"
 ---
 
+<h1 class="visually-hidden">Thoughts on software engineering, AI, and creative problem solving</h1>
+
 {% if posts.length > 0 %}
   <ul class="post-list">
     {% for post in posts %}
